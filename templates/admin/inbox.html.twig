@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+{% block title %}Contact inbox · Plugins{% endblock %}
+{% block body %}
+<div class="contact-admin">
+    <div class="page-heading"><div><p class="eyebrow">Contact form</p><h1>Inbox</h1><p class="muted">{{ total }} {{ total == 1 ? 'message' : 'messages' }} · Visible only to administrators.</p></div><a class="button button-secondary" href="{{ path('admin_contact_form') }}">Form settings</a></div>
+    <nav class="settings-tabs" aria-label="Contact form"><a href="{{ path('admin_contact_form') }}">Settings</a><a href="{{ path('admin_contact_form_inbox') }}" aria-current="page">Inbox</a></nav>
+    <nav class="settings-tabs" aria-label="Message status">
+        <a href="{{ path('admin_contact_form_inbox') }}"{% if selected_status == 'all' %} aria-current="page"{% endif %}>All messages <span class="badge">{{ counts.all }}</span></a>
+        <a href="{{ path('admin_contact_form_inbox', {status: 'unread'}) }}"{% if selected_status == 'unread' %} aria-current="page"{% endif %}>Unread <span class="badge">{{ counts.unread }}</span></a>
+    </nav>
+    {% if not plugin.enabled %}<div class="notice" role="status">The contact form is disabled. Existing messages remain available.</div>{% endif %}
+    {% if submissions is empty %}<section class="panel empty-state"><h2>{{ selected_status == 'unread' ? 'No unread messages' : 'No messages yet' }}</h2><p>{{ selected_status == 'unread' ? 'You have read all the messages in your contact inbox.' : 'Messages sent through your contact form will appear here.' }}</p></section>{% else %}
+        <div class="panel contact-inbox"><ul class="contact-message-list">
+        {% for submission in submissions %}
+            <li class="contact-message{{ submission.readAt ? '' : ' is-unread' }}"><a href="{{ path('admin_contact_form_message',{id:submission.id}) }}"><span><strong>{{ submission.name }}</strong><span class="muted">{{ submission.email }}</span></span><p>{{ submission.message|slice(0,140) }}{{ submission.message|length > 140 ? '…' : '' }}</p><time datetime="{{ submission.createdAt|date('c') }}">{{ submission.createdAt|date('M j, Y · H:i') }}</time>{% if not submission.readAt %}<span class="status-badge">New</span>{% endif %}</a></li>
+        {% endfor %}
+        </ul></div>
+    {% endif %}
+    {% if pages > 1 %}<nav class="pagination" aria-label="Inbox pages">{% if page > 1 %}<a class="button button-secondary" href="{{ path('admin_contact_form_inbox',{page:page-1,status:selected_status}) }}">Newer messages</a>{% endif %}<span>Page {{ page }} of {{ pages }}</span>{% if page < pages %}<a class="button button-secondary" href="{{ path('admin_contact_form_inbox',{page:page+1,status:selected_status}) }}">Older messages</a>{% endif %}</nav>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{
+    "name": "cms89/contact-form",
+    "description": "A CMS89 contact form with a private administrator inbox.",
+    "version": "1.0.1",
+    "type": "symfony-bundle",
+    "license": "proprietary",
+    "require": {
+        "doctrine/doctrine-bundle": "^3.3",
+        "doctrine/doctrine-migrations-bundle": "^4.0",
+        "doctrine/orm": "^3.7",
+        "php": ">=8.4",
+        "symfony/form": "^8.1",
+        "symfony/framework-bundle": "^8.1",
+        "symfony/rate-limiter": "^8.1",
+        "symfony/security-csrf": "^8.1",
+        "symfony/twig-bundle": "^8.1",
+        "symfony/validator": "^8.1",
+        "cms89/plugin-api": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Cms89\\ContactForm\\": "src/"
+        }
+    }
+}

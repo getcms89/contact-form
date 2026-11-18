@@ -1,0 +1,17 @@
+<section class="contact-form-section" aria-label="{{ settings.heading }}">
+    {% if show_heading is not defined or show_heading %}<h2>{{ settings.heading }}</h2>{% endif %}
+    {% if settings.introduction and (show_introduction is not defined or show_introduction) %}<p class="contact-form-introduction">{{ settings.introduction }}</p>{% endif %}
+    {% if preview %}<p class="microcopy">Form preview. Messages cannot be sent here.</p>{% endif %}
+    {{ form_start(contact_form, {attr:{class:'contact-form'}}) }}
+        {% if contact_form.vars.submitted and not contact_form.vars.valid %}<p class="form-alert" role="alert">Your message could not be sent. Check the fields below.</p>{% endif %}
+        {{ form_errors(contact_form) }}
+        <div class="contact-form-identity">
+            {{ form_row(contact_form.name) }}
+            {{ form_row(contact_form.email) }}
+        </div>
+        {{ form_row(contact_form.message) }}
+        {{ form_row(contact_form.website) }}
+        <p class="contact-form-privacy microcopy">Your name, email address and message are shared only with the site administrator.</p>
+        <button class="button" type="submit"{% if preview %} disabled{% endif %}>{{ settings.buttonLabel }}</button>
+    {{ form_end(contact_form) }}
+</section>

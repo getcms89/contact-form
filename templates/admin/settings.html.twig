@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+{% block title %}Contact form · Plugins{% endblock %}
+{% block body %}
+<div class="contact-admin">
+    <div class="page-heading"><div><p class="eyebrow">Plugins</p><h1>Contact form</h1><p class="muted">Give visitors a simple way to get in touch.</p></div><a class="button button-secondary" href="{{ path('admin_contact_form_inbox') }}">Inbox · {{ submission_count }}</a></div>
+    <nav class="settings-tabs" aria-label="Contact form"><a href="{{ path('admin_contact_form') }}" aria-current="page">Settings</a><a href="{{ path('admin_contact_form_inbox') }}">Inbox</a></nav>
+    {% if not plugin.enabled %}<div class="notice" role="status">The contact form is disabled. Your settings and messages are kept. <a href="{{ path('admin_plugins') }}">Manage plugins</a></div>{% endif %}
+    <section class="panel contact-settings">
+        <h2>Form content</h2>
+        <p class="muted">These settings apply to the Contact form block and the contact page.</p>
+        {{ form_start(settings_form) }}
+            {{ form_errors(settings_form) }}
+            {{ form_row(settings_form.heading) }}
+            {{ form_row(settings_form.introduction) }}
+            {{ form_row(settings_form.buttonLabel) }}
+            {{ form_row(settings_form.successMessage) }}
+            <button class="button" type="submit">Save settings</button>
+        {{ form_end(settings_form) }}
+    </section>
+    <section class="panel">
+        <h2>Add it to your site</h2>
+        <p>Enable the plugin, then type <kbd>/contact</kbd> in a page or post and choose Contact form. You can also link to <code>{{ path('contact_form') }}</code> from your navigation.</p>
+        <p class="muted">Messages are saved in this private inbox. Email delivery is not required.</p>
+        {% if plugin.enabled %}<a class="text-link" href="{{ path('contact_form') }}" target="_blank" rel="noopener">Preview contact page →</a>{% endif %}
+    </section>
+</div>
+{% endblock %}
