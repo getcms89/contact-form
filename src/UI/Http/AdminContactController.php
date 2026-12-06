@@ -7,6 +7,7 @@ namespace Cms89\ContactForm\UI\Http;
 use App\Plugins\Contracts\PluginConflict;
 use App\Plugins\Contracts\PluginListContext;
 use App\Plugins\Contracts\PluginManager;
+use App\Shared\Error\UserFacingError;
 use Cms89\ContactForm\Domain\SubmissionRepository;
 use Cms89\ContactForm\UI\Form\ContactSettingsInput;
 use Cms89\ContactForm\UI\Form\ContactSettingsType;
@@ -41,7 +42,7 @@ final class AdminContactController extends AbstractController
                 } catch (PluginConflict $error) {
                     $status = Response::HTTP_CONFLICT;
                     $form->addError(new FormError($error->getMessage()));
-                } catch (\DomainException $error) {
+                } catch (UserFacingError $error) {
                     $form->addError(new FormError($error->getMessage()));
                 }
             }

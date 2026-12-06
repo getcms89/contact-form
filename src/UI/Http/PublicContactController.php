@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Cms89\ContactForm\UI\Http;
 
 use App\Plugins\Contracts\PluginManager;
+use App\Shared\Error\UserFacingError;
 use Cms89\ContactForm\Application\ReceiveMessage;
 use Cms89\ContactForm\UI\ContactFormView;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -54,7 +55,7 @@ final class PublicContactController extends AbstractController
                         $this->addFlash('success', $settings['successMessage']);
 
                         return $this->redirectToRoute('contact_form', status: Response::HTTP_SEE_OTHER);
-                    } catch (\DomainException $error) {
+                    } catch (UserFacingError $error) {
                         $form->addError(new FormError($error->getMessage()));
                     }
                 }

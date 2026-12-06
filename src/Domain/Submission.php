@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Cms89\ContactForm\Domain;
 
+use App\Shared\Error\UserFacingError;
+
 final class Submission
 {
     private string $id;
@@ -19,13 +21,13 @@ final class Submission
         $email = trim($email);
         $message = trim($message);
         if ('' === $name || mb_strlen($name) > 120 || preg_match('/[\r\n\x00]/', $name)) {
-            throw new \DomainException('Enter a name of up to 120 characters.');
+            throw new UserFacingError('Enter a name of up to 120 characters.');
         }
         if (mb_strlen($email) > 180 || false === filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            throw new \DomainException('Enter a valid email address.');
+            throw new UserFacingError('Enter a valid email address.');
         }
         if ('' === $message || mb_strlen($message) > 10000 || str_contains($message, "\0")) {
-            throw new \DomainException('Enter a message of up to 10,000 characters.');
+            throw new UserFacingError('Enter a message of up to 10,000 characters.');
         }
         $this->id = bin2hex(random_bytes(16));
         $this->name = $name;

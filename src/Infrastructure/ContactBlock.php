@@ -7,6 +7,7 @@ namespace Cms89\ContactForm\Infrastructure;
 use App\Content\Contracts\DynamicBlockType;
 use App\Content\Contracts\EditorBlockProvider;
 use App\Plugins\Contracts\PluginContribution;
+use App\Shared\Error\UserFacingError;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
 #[AutoconfigureTag('app.document_block_type')]
@@ -31,7 +32,7 @@ final readonly class ContactBlock implements DynamicBlockType, EditorBlockProvid
     public function normalize(array $settings): array
     {
         if ([] !== $settings) {
-            throw new \DomainException('Contact forms use the plugin’s shared settings.');
+            throw new UserFacingError('Contact forms use the plugin’s shared settings.');
         }
 
         return [];

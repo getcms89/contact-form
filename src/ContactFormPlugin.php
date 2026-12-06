@@ -6,6 +6,7 @@ namespace Cms89\ContactForm;
 
 use App\Plugins\Contracts\PluginDefinition;
 use App\Plugins\Contracts\PluginProvider;
+use App\Shared\Error\UserFacingError;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
 #[AutoconfigureTag('cms89.plugin')]
@@ -14,7 +15,7 @@ final readonly class ContactFormPlugin implements PluginProvider
     public function definition(): PluginDefinition
     {
         return new PluginDefinition(
-            id: 'contact-form', name: 'Contact form', version: '1.0.1',
+            id: 'contact-form', name: 'Contact form', version: '1.1.0',
             description: 'Let visitors send a message and manage submissions in a private inbox.',
             settingsRoute: 'admin_contact_form',
             stylesheets: ['bundles/cms89contactform/contact-form.css'],
@@ -30,7 +31,7 @@ final readonly class ContactFormPlugin implements PluginProvider
             'successMessage' => 'Thanks for your message. It has been saved for the site administrator.',
         ];
         if (array_diff(array_keys($settings), array_keys($defaults))) {
-            throw new \DomainException('Choose valid contact form settings.');
+            throw new UserFacingError('Choose valid contact form settings.');
         }
         $result = [];
         foreach ($defaults as $key => $default) {
@@ -38,7 +39,7 @@ final readonly class ContactFormPlugin implements PluginProvider
             $maximum = in_array($key, ['heading', 'buttonLabel'], true) ? 120 : 500;
             if (!is_string($value) || mb_strlen($value) > $maximum || ('' === trim($value) && 'introduction' !== $key)
                 || preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/u', $value)) {
-                throw new \DomainException('Enter valid contact form text.');
+                throw new UserFacingError('Enter valid contact form text.');
             }
             $result[$key] = trim($value);
         }
