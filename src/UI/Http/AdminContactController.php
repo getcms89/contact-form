@@ -23,8 +23,12 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class AdminContactController extends AbstractController
 {
     #[Route('/admin/plugins/contact-form', name: 'admin_contact_form', methods: ['GET', 'POST'])]
-    public function settings(Request $request, PluginManager $plugins, SubmissionRepository $submissions, ?PluginListContext $list = null): Response
-    {
+    public function settings(
+        Request $request,
+        PluginManager $plugins,
+        SubmissionRepository $submissions,
+        ?PluginListContext $list = null,
+    ): Response {
         $context = $list?->parameters() ?? [];
         $plugin = $plugins->get('contact-form');
         $data = new ContactSettingsInput(...$plugin->settings);
@@ -55,8 +59,12 @@ final class AdminContactController extends AbstractController
     }
 
     #[Route('/admin/plugins/contact-form/inbox', name: 'admin_contact_form_inbox', methods: ['GET'])]
-    public function inbox(SubmissionRepository $submissions, PluginManager $plugins, #[MapQueryString] InboxQuery $query = new InboxQuery(), ?PluginListContext $list = null): Response
-    {
+    public function inbox(
+        SubmissionRepository $submissions,
+        PluginManager $plugins,
+        #[MapQueryString] InboxQuery $query = new InboxQuery(),
+        ?PluginListContext $list = null,
+    ): Response {
         $context = $list?->parameters() ?? [];
         $counts = ['all' => $submissions->count(), 'unread' => $submissions->count(unreadOnly: true)];
         $total = $counts[$query->status];
@@ -77,8 +85,12 @@ final class AdminContactController extends AbstractController
     }
 
     #[Route('/admin/plugins/contact-form/inbox/{id}', name: 'admin_contact_form_message', methods: ['GET'], requirements: ['id' => '[a-f0-9]{32}'])]
-    public function message(string $id, SubmissionRepository $submissions, #[MapQueryString] InboxQuery $query = new InboxQuery(), ?PluginListContext $list = null): Response
-    {
+    public function message(
+        string $id,
+        SubmissionRepository $submissions,
+        #[MapQueryString] InboxQuery $query = new InboxQuery(),
+        ?PluginListContext $list = null,
+    ): Response {
         return $this->render('@Cms89ContactForm/admin/message.html.twig', [
             'submission' => $submissions->find($id) ?? throw $this->createNotFoundException(),
             'message_context' => [...($list?->parameters() ?? []), ...$query->parameters()],
@@ -86,8 +98,13 @@ final class AdminContactController extends AbstractController
     }
 
     #[Route('/admin/plugins/contact-form/inbox/{id}/read', name: 'admin_contact_form_read', methods: ['POST'], requirements: ['id' => '[a-f0-9]{32}'])]
-    public function markRead(string $id, Request $request, SubmissionRepository $submissions, #[MapQueryString] InboxQuery $query = new InboxQuery(), ?PluginListContext $list = null): Response
-    {
+    public function markRead(
+        string $id,
+        Request $request,
+        SubmissionRepository $submissions,
+        #[MapQueryString] InboxQuery $query = new InboxQuery(),
+        ?PluginListContext $list = null,
+    ): Response {
         if (!$this->isCsrfTokenValid('contact_read_'.$id, $request->getPayload()->getString('_token'))) {
             throw $this->createAccessDeniedException('Reload the message and try again.');
         }

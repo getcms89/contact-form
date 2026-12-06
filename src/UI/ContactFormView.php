@@ -14,8 +14,12 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 final readonly class ContactFormView
 {
-    public function __construct(private FormFactoryInterface $forms, private UrlGeneratorInterface $urls, private CurrentTheme $theme, private CurrentIdentity $identity)
-    {
+    public function __construct(
+        private FormFactoryInterface $forms,
+        private UrlGeneratorInterface $urls,
+        private CurrentTheme $theme,
+        private CurrentIdentity $identity,
+    ) {
     }
 
     public function form(bool $preview = false): FormInterface
