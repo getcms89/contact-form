@@ -2,13 +2,13 @@
 {% block title %}Contact form · Plugins{% endblock %}
 {% block body %}
 <div class="contact-admin">
-    <div class="page-heading"><div><p class="eyebrow">Plugins</p><h1>Contact form</h1><p class="muted">Give visitors a simple way to get in touch.</p></div><a class="button button-secondary" href="{{ path('admin_contact_form_inbox') }}">Inbox · {{ submission_count }}</a></div>
-    <nav class="settings-tabs" aria-label="Contact form"><a href="{{ path('admin_contact_form') }}" aria-current="page">Settings</a><a href="{{ path('admin_contact_form_inbox') }}">Inbox</a></nav>
-    {% if not plugin.enabled %}<div class="notice" role="status">The contact form is disabled. Your settings and messages are kept. <a href="{{ path('admin_plugins') }}">Manage plugins</a></div>{% endif %}
+    <div class="page-heading"><div><p class="eyebrow">Plugins</p><h1>Contact form</h1><p class="muted">Give visitors a simple way to get in touch.</p></div><a class="button button-secondary" href="{{ path('admin_contact_form_inbox', plugin_context) }}">Inbox · {{ submission_count }}</a></div>
+    <nav class="settings-tabs" aria-label="Contact form"><a href="{{ path('admin_contact_form', plugin_context) }}" aria-current="page">Settings</a><a href="{{ path('admin_contact_form_inbox', plugin_context) }}">Inbox</a></nav>
+    {% if not plugin.enabled %}<div class="notice" role="status">The contact form is disabled. Your settings and messages are kept. <a href="{{ path('admin_plugins', plugin_context.plugins|default({})|merge({_fragment: 'plugin-contact-form'})) }}">Back to Plugins</a></div>{% endif %}
     <section class="panel contact-settings">
         <h2>Form content</h2>
         <p class="muted">These settings apply to the Contact form block and the contact page.</p>
-        {{ form_start(settings_form) }}
+        {{ form_start(settings_form, {attr: {'data-admin-unsaved': settings_form.vars.submitted ? 'true' : 'false'}}) }}
             {{ form_errors(settings_form) }}
             {{ form_row(settings_form.heading) }}
             {{ form_row(settings_form.introduction) }}

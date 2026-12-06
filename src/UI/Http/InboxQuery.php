@@ -16,4 +16,13 @@ final readonly class InboxQuery
         public string $status = 'all',
     ) {
     }
+
+    /** @return array{page?: int, status?: string} */
+    public function parameters(): array
+    {
+        return [
+            ...($this->page > 1 ? ['page' => $this->page] : []),
+            ...('all' !== $this->status ? ['status' => $this->status] : []),
+        ];
+    }
 }
