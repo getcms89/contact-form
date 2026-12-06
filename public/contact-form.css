@@ -1,37 +1,198 @@
 /* Package defaults use the site's design tokens and remain overridable by themes. */
-.contact-form-section{white-space:normal;min-width:0;color:var(--ink);padding:clamp(18px,2vw,24px);border:1px solid var(--line);border-radius:var(--theme-radius,8px);background:color-mix(in srgb,var(--paper) 96%,var(--ink));margin-block:20px}
-.contact-form-section h2{margin:0 0 14px;font:600 clamp(1.5rem,3vw,2rem)/1.25 var(--theme-font-heading,system-ui,sans-serif)}
-.contact-form-introduction{max-width:60ch;line-height:1.6;color:var(--muted);margin:0 0 16px}
-.contact-form .form-field{margin-bottom:16px;min-width:0}
-.contact-form :is(input,textarea){display:block;max-width:100%;width:100%;min-height:44px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--theme-radius,8px);padding:12px 14px;font:inherit}
-.contact-form :is(input,textarea):focus-visible{outline:2px solid var(--green);outline-offset:3px}
-.contact-form textarea{line-height:1.7;resize:vertical}
-.contact-form-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
-.contact-form .contact-form-privacy{font-size:.8rem;line-height:1.65;color:var(--muted);margin:0 0 22px}
-.contact-form .form-errors{color:var(--danger,#b42b2b);font-size:.85rem;line-height:1.6}
-.contact-form button:disabled{opacity:.6;cursor:default}
-.contact-admin .contact-settings{max-width:860px}
-.contact-admin .contact-settings .form-field{margin-bottom:var(--field-gap,14px)}
-.contact-admin .contact-settings h2{margin-top:0}
-.contact-admin .settings-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;border-bottom:1px solid var(--line)}
-.contact-admin .settings-tabs a{padding:8px 12px;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent}
-.contact-admin .settings-tabs a[aria-current=page]{border-color:var(--green);color:var(--green);font-weight:650}
-.contact-admin .contact-message-list{list-style:none;margin:0;padding:0}
-.contact-admin .contact-message+.contact-message{border-top:1px solid var(--line)}
-.contact-admin .contact-message>a{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,2fr) auto auto;align-items:start;gap:12px;padding:12px 16px;color:inherit;text-decoration:none}
-.contact-admin .contact-message>a:hover{background:var(--sage)}
-.contact-admin .contact-message>a>span:first-child{display:grid;gap:6px;min-width:0}
-.contact-admin .contact-message :is(strong,.muted,p){overflow-wrap:anywhere}
-.contact-admin .contact-message p{margin:0;line-height:1.65}
-.contact-admin .contact-message time{font-size:.75rem;color:var(--muted);white-space:nowrap}
-.contact-admin .contact-message.is-unread strong{color:var(--green)}
-.contact-admin .contact-message-body{white-space:normal;overflow-wrap:anywhere;line-height:1.9}
-.contact-admin .contact-message-detail{max-width:960px}
-.contact-admin .contact-message-detail>p{padding-bottom:14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-@media(max-width:720px){.contact-admin .contact-message>a{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 16px}.contact-form-section{padding:18px}.contact-admin .settings-tabs a{padding-inline:14px}}
+.contact-form-section {
+    white-space: normal;
+    min-width: 0;
+    color: var(--ink);
+    padding: clamp(18px, 2vw, 24px);
+    border: 1px solid var(--line);
+    border-radius: var(--theme-radius, 8px);
+    background: color-mix(in srgb, var(--paper) 96%, var(--ink));
+    margin-block: 20px;
+}
+.contact-form-section h2 {
+    margin: 0 0 14px;
+    font: 600 clamp(1.5rem, 3vw, 2rem)/1.25 var(--theme-font-heading, system-ui, sans-serif);
+}
+.contact-form-introduction {
+    max-width: 60ch;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0 0 16px;
+}
+.contact-form .form-field {
+    margin-bottom: 16px;
+    min-width: 0;
+}
+.contact-form :is(input, textarea) {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+    min-height: 44px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: var(--theme-radius, 8px);
+    padding: 12px 14px;
+    font: inherit;
+}
+.contact-form :is(input, textarea):focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}
+.contact-form textarea {
+    line-height: 1.7;
+    resize: vertical;
+}
+.contact-form-trap {
+    position: absolute !important;
+    left: -10000px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+}
+.contact-form .contact-form-privacy {
+    font-size: 0.8rem;
+    line-height: 1.65;
+    color: var(--muted);
+    margin: 0 0 22px;
+}
+.contact-form .form-errors {
+    color: var(--danger, #b42b2b);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+.contact-form button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+.contact-admin .contact-settings {
+    max-width: 860px;
+}
+.contact-admin .contact-settings .form-field {
+    margin-bottom: var(--field-gap, 14px);
+}
+.contact-admin .contact-settings h2 {
+    margin-top: 0;
+}
+.contact-admin .settings-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 14px;
+    border-bottom: 1px solid var(--line);
+}
+.contact-admin .settings-tabs a {
+    padding: 8px 12px;
+    text-decoration: none;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+}
+.contact-admin .settings-tabs a[aria-current='page'] {
+    border-color: var(--green);
+    color: var(--green);
+    font-weight: 650;
+}
+.contact-admin .contact-message-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.contact-admin .contact-message + .contact-message {
+    border-top: 1px solid var(--line);
+}
+.contact-admin .contact-message > a {
+    display: grid;
+    grid-template-columns: minmax(170px, 1fr) minmax(0, 2fr) auto auto;
+    align-items: start;
+    gap: 12px;
+    padding: 12px 16px;
+    color: inherit;
+    text-decoration: none;
+}
+.contact-admin .contact-message > a:hover {
+    background: var(--sage);
+}
+.contact-admin .contact-message > a > span:first-child {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+.contact-admin .contact-message :is(strong, .muted, p) {
+    overflow-wrap: anywhere;
+}
+.contact-admin .contact-message p {
+    margin: 0;
+    line-height: 1.65;
+}
+.contact-admin .contact-message time {
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+.contact-admin .contact-message.is-unread strong {
+    color: var(--green);
+}
+.contact-admin .contact-message-body {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.9;
+}
+.contact-admin .contact-message-detail {
+    max-width: 960px;
+}
+.contact-admin .contact-message-detail > p {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+    .contact-admin .contact-message > a {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding: 14px 16px;
+    }
+    .contact-form-section {
+        padding: 18px;
+    }
+    .contact-admin .settings-tabs a {
+        padding-inline: 14px;
+    }
+}
 
-.contact-admin .panel{padding:var(--panel-padding,18px);background:var(--white,#fff);border:1px solid var(--line);border-radius:16px;margin-bottom:var(--field-gap,14px)}
-.contact-admin .contact-inbox{padding:0;overflow:hidden}
-.contact-admin .status-badge{display:inline-flex;padding:3px 9px;border-radius:5px;background:var(--sage);color:var(--green);font-size:.72rem;white-space:nowrap}
-.contact-admin .pagination{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:16px}
-@media(max-width:720px){.contact-admin .panel{padding:16px}.contact-admin .contact-inbox{padding:0}}
+.contact-admin .panel {
+    padding: var(--panel-padding, 18px);
+    background: var(--white, #fff);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    margin-bottom: var(--field-gap, 14px);
+}
+.contact-admin .contact-inbox {
+    padding: 0;
+    overflow: hidden;
+}
+.contact-admin .status-badge {
+    display: inline-flex;
+    padding: 3px 9px;
+    border-radius: 5px;
+    background: var(--sage);
+    color: var(--green);
+    font-size: 0.72rem;
+    white-space: nowrap;
+}
+.contact-admin .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+}
+@media (max-width: 720px) {
+    .contact-admin .panel {
+        padding: 16px;
+    }
+    .contact-admin .contact-inbox {
+        padding: 0;
+    }
+}
