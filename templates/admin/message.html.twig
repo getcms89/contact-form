@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
-{% block title %}Message from {{ submission.name }} · Contact inbox{% endblock %}
+{% block title %}Message from {{ submission.name }} · CMS89{% endblock %}
 {% block body %}
 <div class="contact-admin">
     <a class="text-link" href="{{ path('admin_contact_form_inbox', message_context) }}">← Contact inbox</a>
-    <div class="page-heading"><div><p class="eyebrow">Contact form</p><h1>Message from {{ submission.name }}</h1><p class="muted"><time datetime="{{ submission.createdAt|date('c') }}">{{ submission.createdAt|date('F j, Y · H:i') }}</time></p></div>{% if not submission.readAt %}<form action="{{ path('admin_contact_form_read', {id:submission.id}|merge(message_context)) }}" method="post"><input type="hidden" name="_token" value="{{ csrf_token('contact_read_' ~ submission.id) }}"><button class="button button-secondary" type="submit">Mark as read</button></form>{% else %}<span class="status-badge">Read</span>{% endif %}</div>
+    <div class="page-heading"><div><h1>Message from {{ submission.name }}</h1><p class="muted"><time datetime="{{ submission.createdAt|date('c') }}">{{ submission.createdAt|date('F j, Y · H:i') }}</time></p></div>{% if not submission.readAt %}<form action="{{ path('admin_contact_form_read', {id:submission.id}|merge(message_context)) }}" method="post"><input type="hidden" name="_token" value="{{ csrf_token('contact_read_' ~ submission.id) }}"><button class="button button-secondary" type="submit">Mark as read</button></form>{% else %}<span class="status-badge">Read</span>{% endif %}</div>
     <article class="panel contact-message-detail">
         <p><strong>From</strong> {{ submission.name }} · <a href="mailto:{{ submission.email|url_encode }}">{{ submission.email }}</a></p>
         <div class="contact-message-body">{{ submission.message|nl2br }}</div>

@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
-{% block title %}Contact inbox · Plugins{% endblock %}
+{% block title %}Contact inbox · CMS89{% endblock %}
 {% block body %}
 <div class="contact-admin">
-    <div class="page-heading"><div><p class="eyebrow">Contact form</p><h1>Inbox</h1><p class="muted">{{ total }} {{ total == 1 ? 'message' : 'messages' }} · Visible only to administrators.</p></div><a class="button button-secondary" href="{{ path('admin_contact_form', plugin_context) }}">Form settings</a></div>
-    <nav class="settings-tabs" aria-label="Contact form"><a href="{{ path('admin_contact_form', plugin_context) }}">Settings</a><a href="{{ path('admin_contact_form_inbox', plugin_context|merge(inbox_context)) }}" aria-current="page">Inbox</a></nav>
+    <div class="page-heading"><div><h1>Contact form</h1><p class="muted">Messages from your visitors. Only administrators can read them.</p></div></div>
+    <nav class="settings-tabs" aria-label="Contact form"><a href="{{ path('admin_contact_form', plugin_context) }}">Settings</a><a href="{{ path('admin_contact_form_inbox', plugin_context|merge(inbox_context)) }}" aria-current="page">Inbox <span class="badge">{{ counts.all }}</span></a></nav>
     <nav class="settings-tabs" aria-label="Message status">
         <a href="{{ path('admin_contact_form_inbox', plugin_context) }}"{% if selected_status == 'all' %} aria-current="page"{% endif %}>All messages <span class="badge">{{ counts.all }}</span></a>
         <a href="{{ path('admin_contact_form_inbox', plugin_context|merge({status: 'unread'})) }}"{% if selected_status == 'unread' %} aria-current="page"{% endif %}>Unread <span class="badge">{{ counts.unread }}</span></a>
