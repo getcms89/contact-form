@@ -1,6 +1,6 @@
 # CMS89 Contact form 1.0.0
 
-A standalone Composer/Symfony bundle and the first CMS89 plugin API 2 example.
+A standalone Composer/Symfony bundle and the first CMS89 plugin API 3 example.
 
 Enable it in Plugins, then configure its shared form text. Type /contact in the
 editor to insert its block, or link directly to /forms/contact. Messages are saved in
