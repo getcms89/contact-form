@@ -35,3 +35,7 @@ contracts currently live in the CMS repository; a separate SDK package can be
 published when their API is ready for independent releases.
 
 The public endpoint uses /forms/contact so an editable page can keep the /contact address.
+
+## About this repository
+
+This plugin is part of [CMS89](https://github.com/Arvi89/cms89), free software under the GNU General Public License v3.0 or later. It is developed in the CMS89 monorepo, in `packages/contact-form`; this repository is a read-only copy for Composer, so send issues and pull requests to the monorepo.
