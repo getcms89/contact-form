@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Cms89\ContactForm;
 
-use App\Plugins\Contracts\PluginDefinition;
-use App\Plugins\Contracts\PluginProvider;
-use App\Shared\Error\UserFacingError;
+use Cms89\Cms\Plugins\Contracts\PluginDefinition;
+use Cms89\Cms\Plugins\Contracts\PluginProvider;
+use Cms89\Cms\Shared\Error\UserFacingError;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
 #[AutoconfigureTag('cms89.plugin')]
@@ -15,7 +15,7 @@ final readonly class ContactFormPlugin implements PluginProvider
     public function definition(): PluginDefinition
     {
         return new PluginDefinition(
-            id: 'contact-form', name: 'Contact form', version: '2.0.0', apiVersion: 2,
+            id: 'contact-form', name: 'Contact form', version: '2.0.0', apiVersion: 3,
             description: 'Let visitors send a message and manage submissions in a private inbox.',
             settingsRoute: 'admin_contact_form',
             stylesheets: ['bundles/cms89contactform/contact-form.css'],

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Cms89\ContactForm\Application;
 
-use App\Plugins\Contracts\PluginManager;
+use Cms89\Cms\Plugins\Contracts\PluginManager;
 use Cms89\ContactForm\Domain\Submission;
 use Cms89\ContactForm\Domain\SubmissionRepository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;

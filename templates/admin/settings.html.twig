@@ -1,4 +1,4 @@
-{% extends 'admin/plugin_workspace.html.twig' %}
+{% extends '@cms/admin/plugin_workspace.html.twig' %}
 {% block title %}Contact form · CMS89{% endblock %}
 {% block body %}
 <article class="plugin-workspace contact-admin">
@@ -24,7 +24,7 @@
         {% else %}
             <p>Enable the contact form in Plugins to publish it on your site.</p>
         {% endif %}
-        {% include 'admin/_plugin_placements.html.twig' with {setup: block_setup('contact.form'), language: 'en', titled: false} only %}
+        {% include '@cms/admin/_plugin_placements.html.twig' with {setup: block_setup('contact.form'), language: 'en', titled: false} only %}
         <p class="muted">Messages are saved in the private inbox. Email delivery is not required.</p>
     </section>
 </article>

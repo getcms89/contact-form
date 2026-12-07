@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Cms89\ContactForm\UI;
 
-use App\Content\Contracts\BlockPresentation;
-use App\Content\Contracts\DynamicBlockRenderer;
-use App\Plugins\Contracts\PluginManager;
+use Cms89\Cms\Content\Contracts\BlockPresentation;
+use Cms89\Cms\Content\Contracts\DynamicBlockRenderer;
+use Cms89\Cms\Plugins\Contracts\PluginManager;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
 #[AutoconfigureTag('app.document_block_renderer')]

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Cms89\ContactForm\UI;
 
-use App\Identity\Contracts\CurrentIdentity;
-use App\Themes\Contracts\CurrentTheme;
+use Cms89\Cms\Identity\Contracts\CurrentIdentity;
+use Cms89\Cms\Themes\Contracts\CurrentTheme;
 use Cms89\ContactForm\UI\Form\ContactInput;
 use Cms89\ContactForm\UI\Form\ContactType;
 use Symfony\Component\Form\FormFactoryInterface;
