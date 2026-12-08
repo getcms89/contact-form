@@ -44,6 +44,8 @@ final readonly class ContactBlock implements DynamicBlockType, EditorBlockProvid
             'name' => $this->name(), 'plugin' => $this->pluginId(), 'label' => 'Contact form', 'glyph' => '✉',
             'description' => 'A visitor contact form. Messages are saved in your private inbox.',
             'keywords' => 'contact message email form', 'maxInstances' => 1, 'defaults' => [], 'fields' => [],
+            // The form sends to its page's address: posts do not offer it.
+            'pagesOnly' => true,
         ]];
     }
 }

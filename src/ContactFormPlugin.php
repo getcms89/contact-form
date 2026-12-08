@@ -25,8 +25,6 @@ final readonly class ContactFormPlugin implements PluginProvider
     public function normalizeSettings(array $settings): array
     {
         $defaults = [
-            'heading' => 'Say hello',
-            'introduction' => 'Have a question or something to share? Send a message.',
             'buttonLabel' => 'Send message',
             'successMessage' => 'Thanks for your message. It has been saved for the site administrator.',
         ];
@@ -36,8 +34,8 @@ final readonly class ContactFormPlugin implements PluginProvider
         $result = [];
         foreach ($defaults as $key => $default) {
             $value = array_key_exists($key, $settings) ? $settings[$key] : $default;
-            $maximum = in_array($key, ['heading', 'buttonLabel'], true) ? 120 : 500;
-            if (!is_string($value) || mb_strlen($value) > $maximum || ('' === trim($value) && 'introduction' !== $key)
+            $maximum = 'buttonLabel' === $key ? 120 : 500;
+            if (!is_string($value) || mb_strlen($value) > $maximum || '' === trim($value)
                 || preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/u', $value)) {
                 throw new UserFacingError('Enter valid contact form text.');
             }

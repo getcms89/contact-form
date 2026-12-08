@@ -11,11 +11,6 @@ final class ContactSettingsInput
     public function __construct(
         #[Assert\NotBlank]
         #[Assert\Length(max: 120)]
-        public string $heading = '',
-        #[Assert\Length(max: 500)]
-        public string $introduction = '',
-        #[Assert\NotBlank]
-        #[Assert\Length(max: 120)]
         public string $buttonLabel = '',
         #[Assert\NotBlank]
         #[Assert\Length(max: 500)]
@@ -26,7 +21,6 @@ final class ContactSettingsInput
     public function toArray(): array
     {
         return [
-            'heading' => $this->heading, 'introduction' => $this->introduction,
             'buttonLabel' => $this->buttonLabel, 'successMessage' => $this->successMessage,
         ];
     }

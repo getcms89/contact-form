@@ -6,12 +6,10 @@
     <nav class="settings-tabs" aria-label="Contact form"><a href="{{ path('admin_contact_form', plugin_context) }}" aria-current="page">Settings</a><a href="{{ path('admin_contact_form_inbox', plugin_context) }}">Inbox <span class="badge">{{ submission_count }}</span></a></nav>
     {% if not plugin.enabled %}<div class="notice" role="status">The contact form is disabled. Your settings and messages are kept. <a href="{{ path('admin_plugins', plugin_context.plugins|default({})|merge({_fragment: 'plugin-contact-form'})) }}">Back to Plugins</a></div>{% endif %}
     <section class="panel contact-settings">
-        <h2>Form content</h2>
-        <p class="muted">These settings apply to the contact page and to every Contact form block.</p>
+        <h2>Form text</h2>
+        <p class="muted">These settings apply to every Contact form block. Write the heading and introduction in the page around the form.</p>
         {{ form_start(settings_form, {attr: {'data-admin-unsaved': settings_form.vars.submitted ? 'true' : 'false'}}) }}
             {{ form_errors(settings_form) }}
-            {{ form_row(settings_form.heading) }}
-            {{ form_row(settings_form.introduction) }}
             {{ form_row(settings_form.buttonLabel) }}
             {{ form_row(settings_form.successMessage) }}
             <button class="button" type="submit">Save settings</button>
@@ -20,7 +18,7 @@
     <section class="panel contact-settings">
         <h2>Add it to your site</h2>
         {% if plugin.enabled %}
-            <p>Your contact page is ready at <a class="text-link" href="{{ path('contact_form') }}">{{ path('contact_form') }}</a>. Link to it from <a class="text-link" href="{{ path('admin_site_navigation') }}">Navigation</a>, or show the form inside one of your pages.</p>
+            <p>Create a page, such as Contact, and insert the Contact form block in it. Then link to that page from <a class="text-link" href="{{ path('admin_site_navigation') }}">Navigation</a>.</p>
         {% else %}
             <p>Enable the contact form in Plugins to publish it on your site.</p>
         {% endif %}

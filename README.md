@@ -2,9 +2,15 @@
 
 A standalone Composer/Symfony bundle and the first CMS89 plugin API 3 example.
 
-Enable it in Plugins, then configure its shared form text. Type /contact in the
-editor to insert its block, or link directly to /forms/contact. Messages are saved in
-the administrator-only inbox. No SMTP provider is needed and no messages are
+Enable it in Plugins, then create a page, such as Contact, and type /contact in the
+editor to insert its block. Write the heading and introduction you want in the page
+around it; the plugin settings only hold the button label and the confirmation
+message. Messages are sent to /{page}/contact, and the visitor returns to the page:
+with a confirmation, or with the message kept and what to fix shown in the form.
+A message written before the page moved to a new URL follows it there.
+The block belongs on pages: the post editor does not offer it, and a post that has it
+anyway shows that the form is unavailable.
+Messages are saved in the administrator-only inbox. No SMTP provider is needed and no messages are
 emailed. Signed-in users see their account username and email prefilled and locked;
 submitted replacements for those fields are ignored on the server. Guests supply
 their own contact details. The form records only the name, email address, message and
@@ -33,8 +39,6 @@ The bundle owns plugin_contact_submissions; disabling it does not remove tables.
 This package depends on the host CMS89 plugin API, Content, Identity and Theme contracts. Those
 contracts currently live in the CMS repository; a separate SDK package can be
 published when their API is ready for independent releases.
-
-The public endpoint uses /forms/contact so an editable page can keep the /contact address.
 
 ## About this repository
 

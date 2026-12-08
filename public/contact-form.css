@@ -9,14 +9,7 @@
     background: color-mix(in srgb, var(--paper) 96%, var(--ink));
     margin-block: 20px;
 }
-.contact-form-section h2 {
-    margin: 0 0 14px;
-    font: 600 clamp(1.5rem, 3vw, 2rem)/1.25 var(--theme-font-heading, system-ui, sans-serif);
-}
-.contact-form-introduction {
-    max-width: 60ch;
-    line-height: 1.6;
-    color: var(--muted);
+.contact-form-sent {
     margin: 0 0 16px;
 }
 .contact-form .form-field {

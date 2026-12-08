@@ -1,8 +1,7 @@
 {% set contact_locale = site_identity().language %}
-<section class="contact-form-section" aria-label="{{ settings.heading }}">
-    {% if show_heading is not defined or show_heading %}<h2>{{ settings.heading }}</h2>{% endif %}
-    {% if settings.introduction and (show_introduction is not defined or show_introduction) %}<p class="contact-form-introduction">{{ settings.introduction }}</p>{% endif %}
+<section class="contact-form-section" id="contact-form" aria-label="{{ 'Contact form'|trans({}, 'site_contact', contact_locale) }}">
     {% if preview %}<p class="microcopy">{{ 'Form preview. Messages cannot be sent here.'|trans({}, 'site_contact', contact_locale) }}</p>{% endif %}
+    {% for message in app.flashes('contact-form') %}<p class="notice contact-form-sent" role="status">{{ message }}</p>{% endfor %}
     {{ form_start(contact_form, {attr:{class:'contact-form'}}) }}
         {% if contact_form.vars.submitted and not contact_form.vars.valid %}<p class="form-alert" role="alert">{{ 'Your message could not be sent. Check the fields below.'|trans({}, 'site_contact', contact_locale) }}</p>{% endif %}
         {{ form_errors(contact_form) }}
