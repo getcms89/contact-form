@@ -6,6 +6,7 @@ namespace Cms89\ContactForm\UI\Http;
 
 use Cms89\Cms\Content\Contracts\BlockPage;
 use Cms89\Cms\Content\Contracts\BlockPages;
+use Cms89\Cms\Forms\Contracts\ClientNetwork;
 use Cms89\Cms\Plugins\Contracts\PluginManager;
 use Cms89\Cms\Shared\Error\UserFacingError;
 use Cms89\ContactForm\Application\ReceiveMessage;
@@ -50,7 +51,7 @@ final class PublicContactController extends AbstractController
         $status = Response::HTTP_UNPROCESSABLE_ENTITY;
         $headers = ['Cache-Control' => 'private, no-store'];
         if ($form->isSubmitted() && $form->isValid()) {
-            $limit = $limiter->create($request->getClientIp() ?? 'unknown')->consume();
+            $limit = $limiter->create(ClientNetwork::of($request))->consume();
             if (!$limit->isAccepted()) {
                 $status = Response::HTTP_TOO_MANY_REQUESTS;
                 $headers['Retry-After'] = (string) max(1, $limit->getRetryAfter()->getTimestamp() - time());
