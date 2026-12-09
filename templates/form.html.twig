@@ -1,4 +1,4 @@
-{% set contact_locale = site_identity().language %}
+{% set contact_locale = site_language() %}
 <section class="contact-form-section" id="contact-form" aria-label="{{ 'Contact form'|trans({}, 'site_contact', contact_locale) }}">
     {% if preview %}<p class="microcopy">{{ 'Form preview. Messages cannot be sent here.'|trans({}, 'site_contact', contact_locale) }}</p>{% endif %}
     {% for message in app.flashes('contact-form') %}<p class="notice contact-form-sent" role="status">{{ message }}</p>{% endfor %}
@@ -12,6 +12,6 @@
         {{ form_row(contact_form.message, {label: contact_form.message.vars.label|trans({}, 'site_contact', contact_locale)}) }}
         {{ form_row(contact_form.protection) }}
         <p class="contact-form-privacy microcopy">{{ 'Your name, email address and message are shared only with the site administrator.'|trans({}, 'site_contact', contact_locale) }}</p>
-        <button class="button" type="submit"{% if preview %} disabled{% endif %}>{{ settings.buttonLabel }}</button>
+        <button class="button" type="submit"{% if preview %} disabled{% endif %}>{{ settings.buttonLabel|trans({}, 'site_contact', contact_locale) }}</button>
     {{ form_end(contact_form) }}
 </section>

@@ -7,3 +7,11 @@ Your message could not be sent. Check the fields below.: Vérifiez les champs si
 'Your name, email address and message are shared only with the site administrator.': Votre nom, votre adresse e-mail et votre message sont transmis à l’équipe du site.
 Contact form: Formulaire de contact
 This contact form is currently unavailable.: Ce formulaire de contact est indisponible pour le moment.
+# The ready-made button label and thanks; text the administrator writes in the plugin settings stays as written.
+Send message: Envoyer le message
+Thanks for your message. It has been saved for the site administrator.: Merci pour votre message. Il a bien été transmis à l’équipe du site.
+# What a visitor has to fix.
+Please wait a little before sending another message.: Patientez un peu avant d’envoyer un autre message.
+Enter a name of up to 120 characters.: Saisissez un nom de 120 caractères au plus.
+Enter a valid email address.: Saisissez une adresse e-mail valide.
+'Enter a message of up to 10,000 characters.': Saisissez un message de 10 000 caractères au plus.
