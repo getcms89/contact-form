@@ -58,9 +58,7 @@ final class PublicContactController extends AbstractController
             } else {
                 $data = $form->getData();
                 try {
-                    if ('' === trim($data->website)) {
-                        $receive($data->name, $data->email, $data->message);
-                    }
+                    $receive($data->name, $data->email, $data->message);
                     $this->addFlash('contact-form', $plugins->settings('contact-form')['successMessage']);
 
                     return $this->redirect($mount->url.'#contact-form', Response::HTTP_SEE_OTHER);

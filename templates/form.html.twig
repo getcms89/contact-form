@@ -10,7 +10,7 @@
             {{ form_row(contact_form.email, {label: contact_form.email.vars.label|trans({}, 'site_contact', contact_locale)}) }}
         </div>
         {{ form_row(contact_form.message, {label: contact_form.message.vars.label|trans({}, 'site_contact', contact_locale)}) }}
-        {{ form_row(contact_form.website) }}
+        {{ form_row(contact_form.protection) }}
         <p class="contact-form-privacy microcopy">{{ 'Your name, email address and message are shared only with the site administrator.'|trans({}, 'site_contact', contact_locale) }}</p>
         <button class="button" type="submit"{% if preview %} disabled{% endif %}>{{ settings.buttonLabel }}</button>
     {{ form_end(contact_form) }}

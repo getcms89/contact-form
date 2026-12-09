@@ -36,13 +36,6 @@
     line-height: 1.7;
     resize: vertical;
 }
-.contact-form-trap {
-    position: absolute !important;
-    left: -10000px !important;
-    width: 1px !important;
-    height: 1px !important;
-    overflow: hidden !important;
-}
 .contact-form .contact-form-privacy {
     font-size: 0.8rem;
     line-height: 1.65;

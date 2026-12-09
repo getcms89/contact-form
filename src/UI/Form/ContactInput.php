@@ -19,7 +19,6 @@ final class ContactInput
         #[Assert\NotBlank]
         #[Assert\Length(max: 10000)]
         public string $message = '',
-        public string $website = '',
     ) {
     }
 }

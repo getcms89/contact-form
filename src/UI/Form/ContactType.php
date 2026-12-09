@@ -26,17 +26,16 @@ final class ContactType extends AbstractType
                 'help' => $options['identity_locked'] ? 'Your signed-in account email is used for replies.' : null,
                 'attr' => ['maxlength' => 180, 'autocomplete' => 'email'],
             ])
-            ->add('message', TextareaType::class, ['label' => 'Your message', 'empty_data' => '', 'attr' => ['maxlength' => 10000, 'rows' => 6]])
-            ->add('website', TextType::class, [
-                'label' => 'Leave this field empty', 'required' => false, 'empty_data' => '',
-                'row_attr' => ['class' => 'contact-form-trap', 'aria-hidden' => 'true'],
-                'attr' => ['tabindex' => '-1', 'autocomplete' => 'off'],
-            ]);
+            ->add('message', TextareaType::class, ['label' => 'Your message', 'empty_data' => '', 'attr' => ['maxlength' => 10000, 'rows' => 6]]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults(['data_class' => ContactInput::class, 'csrf_token_id' => 'cms89_contact_form', 'identity_locked' => false]);
+        $resolver->setDefaults([
+            'data_class' => ContactInput::class, 'csrf_token_id' => 'cms89_contact_form', 'identity_locked' => false,
+            // The CMS adds its honeypot, and any CAPTCHA plugin, to forms anyone can send.
+            'public_form' => 'contact',
+        ]);
         $resolver->setAllowedTypes('identity_locked', 'bool');
     }
 

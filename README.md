@@ -1,6 +1,6 @@
 # CMS89 Contact form 1.0.0
 
-A standalone Composer/Symfony bundle and the first CMS89 plugin API 3 example.
+A standalone Composer/Symfony bundle and the first CMS89 plugin API 4 example.
 
 Enable it in Plugins, then create a page, such as Contact, and type /contact in the
 editor to insert its block. Write the heading and introduction you want in the page
@@ -16,8 +16,10 @@ submitted replacements for those fields are ignored on the server. Guests supply
 their own contact details. The form records only the name, email address, message and
 received time; the rate limiter uses an IP key without recording IPs in the inbox.
 
-The public form uses Symfony Form/Validator/CSRF, a honeypot, and five accepted
-submissions per IP in fifteen minutes. Preview forms are inert. Public routes
+The public form uses Symfony Form/Validator/CSRF and five accepted submissions per
+IP in fifteen minutes. It is a public form (`'public_form' => 'contact'`), so it
+gets the CMS's honeypot and, when the CAPTCHA plugin is on, its verification.
+Preview forms are inert. Public routes
 return 404 while disabled. Settings and the inbox remain available to admins, and
 existing blocks remain stored when the plugin is disabled. Re-enabling restores
 the form with its prior settings. Plugin package registration and Doctrine mapping
